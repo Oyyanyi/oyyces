@@ -1,0 +1,782 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no" />
+  <title>只想和你更久一点 💗</title>
+  <style>
+    :root{
+      --bg1:#0b0b18; --bg2:#221134; --bg3:#3b174a;
+      --pink:#ff5f93; --pink2:#ff9fc1; --white:#fff;
+    }
+    *{box-sizing:border-box;}
+    body{
+      margin:0; min-height:100vh; overflow:hidden;
+      font-family: system-ui,-apple-system,"PingFang SC","Microsoft YaHei",sans-serif;
+      color:#fff;
+      background:
+        radial-gradient(1200px 900px at 10% -10%, #3a2a6a 0%, transparent 60%),
+        radial-gradient(1000px 800px at 110% 0%, #7b245a 0%, transparent 55%),
+        linear-gradient(180deg, var(--bg1), var(--bg2), var(--bg3));
+      position:relative;
+    }
+
+    /* 星空 */
+    .stars{
+      position:fixed; inset:0; pointer-events:none; opacity:.6;
+      background:
+        radial-gradient(1.5px 1.5px at 8% 15%, #fff, transparent 40%),
+        radial-gradient(1px 1px at 22% 78%, #fff, transparent 35%),
+        radial-gradient(2px 2px at 60% 22%, #fff, transparent 40%),
+        radial-gradient(1px 1px at 82% 52%, #fff, transparent 35%),
+        radial-gradient(1.5px 1.5px at 15% 60%, #fff, transparent 40%),
+        radial-gradient(1px 1px at 75% 80%, #fff, transparent 35%);
+      animation: twinkle 4s infinite ease-in-out alternate;
+    }
+    @keyframes twinkle{from{opacity:.3} to{opacity:.75}}
+
+    /* 中央内容区 */
+    .wrap{
+      position:relative; z-index:2;
+      width:min(92vw,720px);
+      margin:0 auto; padding:22px 14px 0;
+      text-align:center;
+    }
+    h1{
+      margin:8px 0 6px;
+      font-size:28px; font-weight:900; letter-spacing:1px;
+      text-shadow:0 10px 40px rgba(255,120,170,.35);
+    }
+    .sub{font-size:14px; opacity:.9; margin-bottom:10px;}
+
+    /* 跳动大爱心 */
+    .big-heart{
+      width:120px; height:120px; margin:10px auto 6px;
+      position:relative; transform:rotate(45deg);
+      background: radial-gradient(circle at 30% 30%, #ffd6e4, var(--pink2) 45%, var(--pink) 100%);
+      border-radius:18px;
+      filter: drop-shadow(0 16px 35px rgba(255,90,140,.6));
+      animation: beat 1.2s infinite ease-in-out;
+    }
+    .big-heart:before,.big-heart:after{
+      content:""; position:absolute; width:120px; height:120px; border-radius:50%;
+      background: inherit;
+    }
+    .big-heart:before{left:-60px; top:0;}
+    .big-heart:after{top:-60px; left:0;}
+    @keyframes beat{
+      0%,100%{transform:rotate(45deg) scale(1);}
+      25%{transform:rotate(45deg) scale(1.08);}
+      50%{transform:rotate(45deg) scale(0.98);}
+      75%{transform:rotate(45deg) scale(1.12);}
+    }
+
+    /* 名字 + 计时卡 */
+    .names{
+      display:flex; justify-content:center; gap:10px; flex-wrap:wrap;
+      font-weight:800; font-size:16px;
+    }
+    .chip{
+      padding:6px 12px; border-radius:999px;
+      background:linear-gradient(90deg,#ffe1ea,#fff);
+      color:#333; font-size:14px;
+      box-shadow: inset 0 0 0 1px #ffd2df, 0 8px 20px rgba(255,120,170,.25);
+    }
+
+    .card{
+      margin:10px auto 0; padding:14px;
+      background:#ffffffee; color:#222;
+      border-radius:18px; text-align:left;
+      box-shadow:0 14px 40px rgba(0,0,0,.3);
+      backdrop-filter: blur(8px);
+    }
+    .typing{
+      font-size:16px; line-height:1.8; white-space:pre-wrap; min-height:90px;
+    }
+    .cursor{
+      display:inline-block; width:8px; height:18px; transform:translateY(3px);
+      background:var(--pink); margin-left:2px; animation: blink 1s infinite;
+    }
+    @keyframes blink{0%,49%{opacity:1}50%,100%{opacity:0}}
+
+    .timer{
+      display:grid; grid-template-columns: repeat(4,1fr); gap:8px; margin-top:10px;
+    }
+    .tbox{
+      background:#fff; border-radius:12px; padding:10px 6px; text-align:center;
+      box-shadow:0 6px 14px rgba(255,122,162,.2); border:1px solid #ffe3ec;
+    }
+    .tbox .num{font-size:20px; font-weight:900; color:var(--pink);}
+    .tbox .lab{font-size:12px; opacity:.75; margin-top:2px;}
+
+    .btns{display:flex; gap:10px; margin-top:10px;}
+    button{
+      flex:1; border:none; border-radius:999px;
+      padding:12px 14px; font-size:15px; font-weight:800; color:#fff;
+      background:linear-gradient(90deg, var(--pink), var(--pink2));
+      box-shadow:0 10px 20px rgba(255,106,159,.35);
+    }
+    button:active{transform:scale(.97); filter:brightness(.95);}
+
+    footer{
+      position:fixed; left:0; right:0; bottom:0; z-index:2;
+      text-align:center; font-size:12px; opacity:.9;
+      padding:10px 0 16px;
+      background:linear-gradient(180deg, transparent, rgba(0,0,0,.4));
+      backdrop-filter: blur(6px);
+    }
+
+    /* 弹窗 */
+    .modal{
+      position:fixed; inset:0; display:none; place-items:center; z-index:9;
+      background:rgba(0,0,0,.45); padding:18px;
+    }
+    .modal.show{display:grid;}
+    .modal .box{
+      width:min(92vw,420px);
+      background:#fff; color:#222; border-radius:18px; padding:18px;
+      box-shadow:0 20px 60px rgba(0,0,0,.35);
+      text-align:center; animation: pop .25s ease;
+    }
+    @keyframes pop{from{transform:scale(.9); opacity:.2} to{transform:scale(1); opacity:1}}
+    .modal .box h3{margin:4px 0 8px; font-size:18px;}
+    .modal .box p{margin:0 0 12px; line-height:1.7; font-size:15px; white-space:pre-wrap;}
+    .modal .close{
+      width:100%; margin-top:6px;
+      border:none; border-radius:12px; padding:10px 12px; font-weight:800;
+      background:var(--pink); color:#fff;
+    }
+
+    canvas{position:fixed; inset:0; z-index:1; pointer-events:none;}
+  </style>
+</head>
+<body>
+  <div class="stars"></div>
+  <canvas id="c"></canvas>
+
+  <div class="wrap">
+    <h1>只想和你更久一点 💗</h1>
+    <div class="sub">你出现以后，我的世界开始下粉色的雨</div>
+
+    <div class="big-heart" aria-hidden="true"></div>
+
+    <div class="names">
+      <div class="chip">🌙 你的名字</div>
+      <div style="font-size:18px;font-weight:900;">&</div>
+      <div class="chip">☀️ TA 的名字</div>
+    </div>
+
+    <div class="card">
+      <div style="font-weight:900; margin-bottom:6px;">💌 写给你</div>
+      <div class="typing" id="typing"></div><span class="cursor"></span>
+
+      <div style="font-weight:900; margin-top:10px;">⏳ 我们已经在一起：</div>
+      <div class="timer">
+        <div class="tbox"><div class="num" id="days">0</div><div class="lab">天</div></div>
+        <div class="tbox"><div class="num" id="hours">0</div><div class="lab">小时</div></div>
+        <div class="tbox"><div class="num" id="mins">0</div><div class="lab">分钟</div></div>
+        <div class="tbox"><div class="num" id="secs">0</div><div class="lab">秒</div></div>
+      </div>
+
+      <div class="btns">
+        <button id="btnLove">抱一下我</button>
+        <button id="btnMore">再多爱你一点</button>
+      </div>
+      <div style="font-size:12px;opacity:.7;margin-top:8px;">
+        提示：点哪里都可以炸开爱心 ✨
+      </div>
+    </div>
+  </div>
+
+  <footer>© 只对你心动 | <span id="today"></span></footer>
+
+  <div class="modal" id="modal">
+    <div class="box">
+      <h3 id="modalTitle"></h3>
+      <p id="modalText"></p>
+      <button class="close" id="modalClose">好呀 🤍</button>
+    </div>
+  </div>
+
+<script>
+/* ===================== 可改区 ===================== */
+// 1) 纪念日：改成你们在一起那天
+const startDate = new Date("2023-05-20T00:00:00");
+
+// 2) 情话：按你喜欢的写
+const lines = [
+  "我喜欢你，\n不是一时兴起，\n是蓄谋已久。",
+  "\n\n你像我心里的春天，\n风一吹就开花。",
+  "\n\n以后呀，\n我想每天醒来第一件事，\n就是继续爱你。"
+];
+/* ===================== 可改区结束 ===================== */
+
+const $ = id => document.getElementById(id);
+const fullText = lines.join("");
+let idx = 0;
+function type(){
+  $('typing').textContent = fullText.slice(0, idx++);
+  if(idx <= fullText.length) requestAnimationFrame(type);
+}
+setTimeout(type, 600);
+
+// 计时
+function pad(n){return String(n).padStart(2,'0');}
+function updateTimer(){
+  const now = new Date();
+  let diff = now - startDate;
+  if(diff < 0) diff = 0;
+  const days = Math.floor(diff/86400000);
+  const hours = Math.floor(diff%86400000/3600000);
+  const mins = Math.floor(diff%3600000/60000);
+  const secs = Math.floor(diff%60000/1000);
+  $('days').textContent = days;
+  $('hours').textContent = pad(hours);
+  $('mins').textContent = pad(mins);
+  $('secs').textContent = pad(secs);
+}
+setInterval(updateTimer, 1000);
+updateTimer();
+const now = new Date();
+$('today').textContent = `${now.getFullYear()}-${pad(now.getMonth()+1)}-${pad(now.getDate())}`;
+
+// 弹窗
+const modal = $('modal');
+function showModal(title, text){
+  $('modalTitle').textContent = title;
+  $('modalText').textContent = text;
+  modal.classList.add('show');
+}
+$('modalClose').onclick = ()=>modal.classList.remove('show');
+modal.addEventListener('click', e=>{ if(e.target===modal) modal.classList.remove('show'); });
+
+$('btnLove').onclick = ()=>{
+  showModal("抱抱你 💗", "在你怀里，\n我才觉得世界是温柔的。");
+};
+$('btnMore').onclick = ()=>{
+  const msgs=[
+    "今天也很爱你。",
+    "明天会更爱你。",
+    "后天也不会少。",
+    "一直一直爱你。"
+  ];
+  showModal("再多爱你一点 ✨", msgs[Math.floor(Math.random()*msgs.length)]);
+};
+
+/* ===================== 爱心 Canvas 动画（超浪漫重点） ===================== */
+const canvas = $('c');
+const ctx = canvas.getContext('2d');
+let w,h,ratio;
+function resize(){
+  ratio = devicePixelRatio || 1;
+  w = canvas.width = innerWidth * ratio;
+  h = canvas.height = innerHeight * ratio;
+  canvas.style.width = innerWidth+'px';
+  canvas.style.height = innerHeight+'px';
+  ctx.scale(ratio, ratio);
+}
+resize();
+addEventListener('resize', resize);
+
+const hearts = [];
+const trails = [];
+
+// 画心形
+function drawHeart(x,y,size,alpha,rot){
+  ctx.save();
+  ctx.translate(x,y);
+  ctx.rotate(rot);
+  ctx.globalAlpha = alpha;
+  ctx.fillStyle = `rgba(255, 110, 160, ${alpha})`;
+  ctx.beginPath();
+  const s = size;
+  ctx.moveTo(0, s*0.35);
+  ctx.bezierCurveTo(0, -s*0.2, -s*0.5, -s*0.2, -s*0.5, s*0.15);
+  ctx.bezierCurveTo(-s*0.5, s*0.55, 0, s*0.75, 0, s);
+  ctx.bezierCurveTo(0, s*0.75, s*0.5, s*0.55, s*0.5, s*0.15);
+  ctx.bezierCurveTo(s*0.5, -s*0.2, 0, -s*0.2, 0, s*0.35);
+  ctx.fill();
+  ctx.restore();
+}
+
+// 爱心雨（从上往下落）
+function spawnRain(){
+  hearts.push({
+    x: Math.random()*innerWidth,
+    y: -20,
+    size: 6 + Math.random()*10,
+    vy: 0.6 + Math.random()*1.8,
+    vx: -0.3 + Math.random()*0.6,
+    alpha: 0.4 + Math.random()*0.6,
+    rot: Math.random()*Math.PI
+  });
+}
+setInterval(spawnRain, 120);
+
+// 触摸轨迹粒子
+function spawnTrail(x,y){
+  trails.push({
+    x,y,
+    size: 6 + Math.random()*8,
+    vy: -0.8 - Math.random()*1.3,
+    vx: -0.6 + Math.random()*1.2,
+    alpha: 1,
+    rot: Math.random()*Math.PI
+  });
+}
+
+// 点击爆炸爱心
+function burst(x,y){
+  for(let i=0;i<14;i++){
+    trails.push({
+      x,y,
+      size: 5 + Math.random()*9,
+      vy: -1.2 - Math.random()*2.3,
+      vx: -2.2 + Math.random()*4.4,
+      alpha: 1,
+      rot: Math.random()*Math.PI
+    });
+  }
+}
+
+// 动画循环
+function tick(){
+  ctx.clearRect(0,0,innerWidth,innerHeight);
+
+  // 雨
+  for(let i=hearts.length-1;i>=0;i--){
+    const p=hearts[i];
+    p.x += p.vx;
+    p.y += p.vy;
+    p.rot += 0.01;
+    if(p.y > innerHeight+30 || p.x<-30 || p.x>innerWidth+30){
+      hearts.splice(i,1); continue;
+    }
+    drawHeart(p.x,p.y,p.size,p.alpha,p.rot);
+  }
+
+  // 轨迹/爆炸
+  for(let i=trails.length-1;i>=0;i--){
+    const p=trails[i];
+    p.x += p.vx;
+    p.y += p.vy;
+    p.vy += 0.02;
+    p.alpha -= 0.015;
+    p.rot += 0.03;
+    if(p.alpha<=0){trails.splice(i,1); continue;}
+    drawHeart(p.x,p.y,p.size,p.alpha,p.rot);
+  }
+
+  requestAnimationFrame(tick);
+}
+tick();
+
+// 触摸/鼠标事件
+let pressTimer=null;
+addEventListener('touchstart', e=>{
+  const t=e.touches[0];
+  spawnTrail(t.clientX,t.clientY);
+  burst(t.clientX,t.clientY);
+  pressTimer=setInterval(()=>spawnTrail(t.clientX,t.clientY), 80);
+});
+addEventListener('touchmove', e=>{
+  const t=e.touches[0];
+  spawnTrail(t.clientX,t.clientY);
+});
+addEventListener('touchend', ()=>clearInterval(pressTimer));
+addEventListener('click', e=>{ burst(e.clientX,e.clientY); });
+
+</script>
+</body>
+</html>
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no" />
+  <title>只想和你更久一点 💗</title>
+  <style>
+    :root{
+      --bg1:#0b0b18; --bg2:#221134; --bg3:#3b174a;
+      --pink:#ff5f93; --pink2:#ff9fc1; --white:#fff;
+    }
+    *{box-sizing:border-box;}
+    body{
+      margin:0; min-height:100vh; overflow:hidden;
+      font-family: system-ui,-apple-system,"PingFang SC","Microsoft YaHei",sans-serif;
+      color:#fff;
+      background:
+        radial-gradient(1200px 900px at 10% -10%, #3a2a6a 0%, transparent 60%),
+        radial-gradient(1000px 800px at 110% 0%, #7b245a 0%, transparent 55%),
+        linear-gradient(180deg, var(--bg1), var(--bg2), var(--bg3));
+      position:relative;
+    }
+
+    /* 星空 */
+    .stars{
+      position:fixed; inset:0; pointer-events:none; opacity:.6;
+      background:
+        radial-gradient(1.5px 1.5px at 8% 15%, #fff, transparent 40%),
+        radial-gradient(1px 1px at 22% 78%, #fff, transparent 35%),
+        radial-gradient(2px 2px at 60% 22%, #fff, transparent 40%),
+        radial-gradient(1px 1px at 82% 52%, #fff, transparent 35%),
+        radial-gradient(1.5px 1.5px at 15% 60%, #fff, transparent 40%),
+        radial-gradient(1px 1px at 75% 80%, #fff, transparent 35%);
+      animation: twinkle 4s infinite ease-in-out alternate;
+    }
+    @keyframes twinkle{from{opacity:.3} to{opacity:.75}}
+
+    /* 中央内容区 */
+    .wrap{
+      position:relative; z-index:2;
+      width:min(92vw,720px);
+      margin:0 auto; padding:22px 14px 0;
+      text-align:center;
+    }
+    h1{
+      margin:8px 0 6px;
+      font-size:28px; font-weight:900; letter-spacing:1px;
+      text-shadow:0 10px 40px rgba(255,120,170,.35);
+    }
+    .sub{font-size:14px; opacity:.9; margin-bottom:10px;}
+
+    /* 跳动大爱心 */
+    .big-heart{
+      width:120px; height:120px; margin:10px auto 6px;
+      position:relative; transform:rotate(45deg);
+      background: radial-gradient(circle at 30% 30%, #ffd6e4, var(--pink2) 45%, var(--pink) 100%);
+      border-radius:18px;
+      filter: drop-shadow(0 16px 35px rgba(255,90,140,.6));
+      animation: beat 1.2s infinite ease-in-out;
+    }
+    .big-heart:before,.big-heart:after{
+      content:""; position:absolute; width:120px; height:120px; border-radius:50%;
+      background: inherit;
+    }
+    .big-heart:before{left:-60px; top:0;}
+    .big-heart:after{top:-60px; left:0;}
+    @keyframes beat{
+      0%,100%{transform:rotate(45deg) scale(1);}
+      25%{transform:rotate(45deg) scale(1.08);}
+      50%{transform:rotate(45deg) scale(0.98);}
+      75%{transform:rotate(45deg) scale(1.12);}
+    }
+
+    /* 名字 + 计时卡 */
+    .names{
+      display:flex; justify-content:center; gap:10px; flex-wrap:wrap;
+      font-weight:800; font-size:16px;
+    }
+    .chip{
+      padding:6px 12px; border-radius:999px;
+      background:linear-gradient(90deg,#ffe1ea,#fff);
+      color:#333; font-size:14px;
+      box-shadow: inset 0 0 0 1px #ffd2df, 0 8px 20px rgba(255,120,170,.25);
+    }
+
+    .card{
+      margin:10px auto 0; padding:14px;
+      background:#ffffffee; color:#222;
+      border-radius:18px; text-align:left;
+      box-shadow:0 14px 40px rgba(0,0,0,.3);
+      backdrop-filter: blur(8px);
+    }
+    .typing{
+      font-size:16px; line-height:1.8; white-space:pre-wrap; min-height:90px;
+    }
+    .cursor{
+      display:inline-block; width:8px; height:18px; transform:translateY(3px);
+      background:var(--pink); margin-left:2px; animation: blink 1s infinite;
+    }
+    @keyframes blink{0%,49%{opacity:1}50%,100%{opacity:0}}
+
+    .timer{
+      display:grid; grid-template-columns: repeat(4,1fr); gap:8px; margin-top:10px;
+    }
+    .tbox{
+      background:#fff; border-radius:12px; padding:10px 6px; text-align:center;
+      box-shadow:0 6px 14px rgba(255,122,162,.2); border:1px solid #ffe3ec;
+    }
+    .tbox .num{font-size:20px; font-weight:900; color:var(--pink);}
+    .tbox .lab{font-size:12px; opacity:.75; margin-top:2px;}
+
+    .btns{display:flex; gap:10px; margin-top:10px;}
+    button{
+      flex:1; border:none; border-radius:999px;
+      padding:12px 14px; font-size:15px; font-weight:800; color:#fff;
+      background:linear-gradient(90deg, var(--pink), var(--pink2));
+      box-shadow:0 10px 20px rgba(255,106,159,.35);
+    }
+    button:active{transform:scale(.97); filter:brightness(.95);}
+
+    footer{
+      position:fixed; left:0; right:0; bottom:0; z-index:2;
+      text-align:center; font-size:12px; opacity:.9;
+      padding:10px 0 16px;
+      background:linear-gradient(180deg, transparent, rgba(0,0,0,.4));
+      backdrop-filter: blur(6px);
+    }
+
+    /* 弹窗 */
+    .modal{
+      position:fixed; inset:0; display:none; place-items:center; z-index:9;
+      background:rgba(0,0,0,.45); padding:18px;
+    }
+    .modal.show{display:grid;}
+    .modal .box{
+      width:min(92vw,420px);
+      background:#fff; color:#222; border-radius:18px; padding:18px;
+      box-shadow:0 20px 60px rgba(0,0,0,.35);
+      text-align:center; animation: pop .25s ease;
+    }
+    @keyframes pop{from{transform:scale(.9); opacity:.2} to{transform:scale(1); opacity:1}}
+    .modal .box h3{margin:4px 0 8px; font-size:18px;}
+    .modal .box p{margin:0 0 12px; line-height:1.7; font-size:15px; white-space:pre-wrap;}
+    .modal .close{
+      width:100%; margin-top:6px;
+      border:none; border-radius:12px; padding:10px 12px; font-weight:800;
+      background:var(--pink); color:#fff;
+    }
+
+    canvas{position:fixed; inset:0; z-index:1; pointer-events:none;}
+  </style>
+</head>
+<body>
+  <div class="stars"></div>
+  <canvas id="c"></canvas>
+
+  <div class="wrap">
+    <h1>只想和你更久一点 💗</h1>
+    <div class="sub">你出现以后，我的世界开始下粉色的雨</div>
+
+    <div class="big-heart" aria-hidden="true"></div>
+
+    <div class="names">
+      <div class="chip">🌙 你的名字</div>
+      <div style="font-size:18px;font-weight:900;">&</div>
+      <div class="chip">☀️ TA 的名字</div>
+    </div>
+
+    <div class="card">
+      <div style="font-weight:900; margin-bottom:6px;">💌 写给你</div>
+      <div class="typing" id="typing"></div><span class="cursor"></span>
+
+      <div style="font-weight:900; margin-top:10px;">⏳ 我们已经在一起：</div>
+      <div class="timer">
+        <div class="tbox"><div class="num" id="days">0</div><div class="lab">天</div></div>
+        <div class="tbox"><div class="num" id="hours">0</div><div class="lab">小时</div></div>
+        <div class="tbox"><div class="num" id="mins">0</div><div class="lab">分钟</div></div>
+        <div class="tbox"><div class="num" id="secs">0</div><div class="lab">秒</div></div>
+      </div>
+
+      <div class="btns">
+        <button id="btnLove">抱一下我</button>
+        <button id="btnMore">再多爱你一点</button>
+      </div>
+      <div style="font-size:12px;opacity:.7;margin-top:8px;">
+        提示：点哪里都可以炸开爱心 ✨
+      </div>
+    </div>
+  </div>
+
+  <footer>© 只对你心动 | <span id="today"></span></footer>
+
+  <div class="modal" id="modal">
+    <div class="box">
+      <h3 id="modalTitle"></h3>
+      <p id="modalText"></p>
+      <button class="close" id="modalClose">好呀 🤍</button>
+    </div>
+  </div>
+
+<script>
+/* ===================== 可改区 ===================== */
+// 1) 纪念日：改成你们在一起那天
+const startDate = new Date("2023-05-20T00:00:00");
+
+// 2) 情话：按你喜欢的写
+const lines = [
+  "我喜欢你，\n不是一时兴起，\n是蓄谋已久。",
+  "\n\n你像我心里的春天，\n风一吹就开花。",
+  "\n\n以后呀，\n我想每天醒来第一件事，\n就是继续爱你。"
+];
+/* ===================== 可改区结束 ===================== */
+
+const $ = id => document.getElementById(id);
+const fullText = lines.join("");
+let idx = 0;
+function type(){
+  $('typing').textContent = fullText.slice(0, idx++);
+  if(idx <= fullText.length) requestAnimationFrame(type);
+}
+setTimeout(type, 600);
+
+// 计时
+function pad(n){return String(n).padStart(2,'0');}
+function updateTimer(){
+  const now = new Date();
+  let diff = now - startDate;
+  if(diff < 0) diff = 0;
+  const days = Math.floor(diff/86400000);
+  const hours = Math.floor(diff%86400000/3600000);
+  const mins = Math.floor(diff%3600000/60000);
+  const secs = Math.floor(diff%60000/1000);
+  $('days').textContent = days;
+  $('hours').textContent = pad(hours);
+  $('mins').textContent = pad(mins);
+  $('secs').textContent = pad(secs);
+}
+setInterval(updateTimer, 1000);
+updateTimer();
+const now = new Date();
+$('today').textContent = `${now.getFullYear()}-${pad(now.getMonth()+1)}-${pad(now.getDate())}`;
+
+// 弹窗
+const modal = $('modal');
+function showModal(title, text){
+  $('modalTitle').textContent = title;
+  $('modalText').textContent = text;
+  modal.classList.add('show');
+}
+$('modalClose').onclick = ()=>modal.classList.remove('show');
+modal.addEventListener('click', e=>{ if(e.target===modal) modal.classList.remove('show'); });
+
+$('btnLove').onclick = ()=>{
+  showModal("抱抱你 💗", "在你怀里，\n我才觉得世界是温柔的。");
+};
+$('btnMore').onclick = ()=>{
+  const msgs=[
+    "今天也很爱你。",
+    "明天会更爱你。",
+    "后天也不会少。",
+    "一直一直爱你。"
+  ];
+  showModal("再多爱你一点 ✨", msgs[Math.floor(Math.random()*msgs.length)]);
+};
+
+/* ===================== 爱心 Canvas 动画（超浪漫重点） ===================== */
+const canvas = $('c');
+const ctx = canvas.getContext('2d');
+let w,h,ratio;
+function resize(){
+  ratio = devicePixelRatio || 1;
+  w = canvas.width = innerWidth * ratio;
+  h = canvas.height = innerHeight * ratio;
+  canvas.style.width = innerWidth+'px';
+  canvas.style.height = innerHeight+'px';
+  ctx.scale(ratio, ratio);
+}
+resize();
+addEventListener('resize', resize);
+
+const hearts = [];
+const trails = [];
+
+// 画心形
+function drawHeart(x,y,size,alpha,rot){
+  ctx.save();
+  ctx.translate(x,y);
+  ctx.rotate(rot);
+  ctx.globalAlpha = alpha;
+  ctx.fillStyle = `rgba(255, 110, 160, ${alpha})`;
+  ctx.beginPath();
+  const s = size;
+  ctx.moveTo(0, s*0.35);
+  ctx.bezierCurveTo(0, -s*0.2, -s*0.5, -s*0.2, -s*0.5, s*0.15);
+  ctx.bezierCurveTo(-s*0.5, s*0.55, 0, s*0.75, 0, s);
+  ctx.bezierCurveTo(0, s*0.75, s*0.5, s*0.55, s*0.5, s*0.15);
+  ctx.bezierCurveTo(s*0.5, -s*0.2, 0, -s*0.2, 0, s*0.35);
+  ctx.fill();
+  ctx.restore();
+}
+
+// 爱心雨（从上往下落）
+function spawnRain(){
+  hearts.push({
+    x: Math.random()*innerWidth,
+    y: -20,
+    size: 6 + Math.random()*10,
+    vy: 0.6 + Math.random()*1.8,
+    vx: -0.3 + Math.random()*0.6,
+    alpha: 0.4 + Math.random()*0.6,
+    rot: Math.random()*Math.PI
+  });
+}
+setInterval(spawnRain, 120);
+
+// 触摸轨迹粒子
+function spawnTrail(x,y){
+  trails.push({
+    x,y,
+    size: 6 + Math.random()*8,
+    vy: -0.8 - Math.random()*1.3,
+    vx: -0.6 + Math.random()*1.2,
+    alpha: 1,
+    rot: Math.random()*Math.PI
+  });
+}
+
+// 点击爆炸爱心
+function burst(x,y){
+  for(let i=0;i<14;i++){
+    trails.push({
+      x,y,
+      size: 5 + Math.random()*9,
+      vy: -1.2 - Math.random()*2.3,
+      vx: -2.2 + Math.random()*4.4,
+      alpha: 1,
+      rot: Math.random()*Math.PI
+    });
+  }
+}
+
+// 动画循环
+function tick(){
+  ctx.clearRect(0,0,innerWidth,innerHeight);
+
+  // 雨
+  for(let i=hearts.length-1;i>=0;i--){
+    const p=hearts[i];
+    p.x += p.vx;
+    p.y += p.vy;
+    p.rot += 0.01;
+    if(p.y > innerHeight+30 || p.x<-30 || p.x>innerWidth+30){
+      hearts.splice(i,1); continue;
+    }
+    drawHeart(p.x,p.y,p.size,p.alpha,p.rot);
+  }
+
+  // 轨迹/爆炸
+  for(let i=trails.length-1;i>=0;i--){
+    const p=trails[i];
+    p.x += p.vx;
+    p.y += p.vy;
+    p.vy += 0.02;
+    p.alpha -= 0.015;
+    p.rot += 0.03;
+    if(p.alpha<=0){trails.splice(i,1); continue;}
+    drawHeart(p.x,p.y,p.size,p.alpha,p.rot);
+  }
+
+  requestAnimationFrame(tick);
+}
+tick();
+
+// 触摸/鼠标事件
+let pressTimer=null;
+addEventListener('touchstart', e=>{
+  const t=e.touches[0];
+  spawnTrail(t.clientX,t.clientY);
+  burst(t.clientX,t.clientY);
+  pressTimer=setInterval(()=>spawnTrail(t.clientX,t.clientY), 80);
+});
+addEventListener('touchmove', e=>{
+  const t=e.touches[0];
+  spawnTrail(t.clientX,t.clientY);
+});
+addEventListener('touchend', ()=>clearInterval(pressTimer));
+addEventListener('click', e=>{ burst(e.clientX,e.clientY); });
+
+</script>
+</body>
+</html>
